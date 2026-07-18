@@ -283,6 +283,15 @@ nameInput.addEventListener('keydown', e => {
   if (e.key === 'Enter') activate(nameInput.value);
 });
 
+// Let the "↵ ENTER" hint next to the name field also work with a mouse click
+const enterHint = document.querySelector('.enter-hint');
+if (enterHint) {
+  enterHint.style.cursor = 'pointer';
+  enterHint.addEventListener('click', () => {
+    activate(nameInput.value);
+  });
+}
+
 restartBtn.addEventListener('click', () => {
   mode = 'idle';
   panel.classList.remove('active');
@@ -379,6 +388,15 @@ function openDoors() {
 
 enterBtn.addEventListener('click', () => {
   openDoors();
+});
+
+// Let "Enter Site" also respond to the keyboard Enter key (not just a mouse click),
+// as long as we're past the name step and the button is actually visible.
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && mode === 'active' && !enterBtn.classList.contains('hidden')) {
+    e.preventDefault();
+    openDoors();
+  }
 });
 
 const glyphs = '𓀀𓀁𓁐𓂀𓂓𓃀𓃭𓄿𓅓𓅱𓆓𓆑𓇋𓇼𓈖𓈗𓉐𓊃𓊪𓋴𓌃𓍯𓎡𓏏𓏭𓐍';
