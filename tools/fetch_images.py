@@ -13,6 +13,20 @@ def get(url, tries=7):
             wait = e.headers.get("Retry-After", "")
             wait = max(int(wait) if wait.isdigit() else 0, 30 * (n + 1))
             print(f"  server busy, waiting {wait}s..."); time.sleep(wait)
+ALT = {"theatre": ["Kom el-Dikka", "Roman theatre Alexandria"], "lahun": ["Lahun pyramid", "Pyramid of Senusret II"],
+       "oracle": ["Temple of the Oracle Siwa", "Aghurmi"], "shali": ["Shali Siwa", "Shali fortress"],
+       "qasr-dakhla": ["Al-Qasr Dakhla", "Qasr Dakhleh"]}
+
+def commons(site):
+    for term in ALT.get(site["slug"], []) + [site["title"]]:
+        q = urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
+            "gsrsearch": term + " filetype:bitmap", "gsrlimit": 1, "prop": "imageinfo", "iiprop": "url", "iiurlwidth": 1280})
+        pages = json.loads(get("https://commons.wikimedia.org/w/api.php?" + q)).get("query", {}).get("pages")
+        if pages:
+            hit = next(iter(pages.values()))
+            return {"thumbnail": {"source": hit["imageinfo"][0]["thumburl"]}, "pageimage": hit["title"][5:]}
+    raise LookupError("no image found")
+
 credits, failed = {}, []
 for s in sites:
     cf = out / "credits.json"
@@ -22,14 +36,10 @@ for s in sites:
         q = urllib.parse.urlencode({"action": "query", "format": "json", "redirects": 1, "titles": s["wiki"],
                                     "prop": "pageimages", "piprop": "thumbnail|name", "pithumbsize": 1280, "pilicense": "free"})
         page = next(iter(json.loads(get("https://en.wikipedia.org/w/api.php?" + q))["query"]["pages"].values()))
-        if "thumbnail" not in page:  # no free lead photo: search Wikimedia Commons
-            q = urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
-                "gsrsearch": s["title"] + " Egypt filetype:bitmap", "gsrlimit": 1, "prop": "imageinfo", "iiprop": "url", "iiurlwidth": 1280})
-            hit = next(iter(json.loads(get("https://commons.wikimedia.org/w/api.php?" + q))["query"]["pages"].values()))
-            page = {"thumbnail": {"source": hit["imageinfo"][0]["thumburl"]}, "pageimage": hit["title"][5:]}
+        if "thumbnail" not in page: page = commons(s)
         if not (out / f"{s['slug']}-s.webp").exists():
             im = Image.open(io.BytesIO(get(page["thumbnail"]["source"]))).convert("RGB")
-            for suffix, size, quality in (("", 1280, 76), ("-s", 520, 70)):
+            for suffix, size, quality in (("", 800, 52), ("-s", 360, 48)):
                 c = im.copy(); c.thumbnail((size, size)); c.save(out / f"{s['slug']}{suffix}.webp", quality=quality, method=6)
         credits[s["slug"]] = "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(page["pageimage"])
         print("OK ", s["slug"])

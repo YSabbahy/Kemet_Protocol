@@ -1,4 +1,4 @@
-import { memo, useDeferredValue, useState } from 'react';
+import { memo, useDeferredValue, useEffect, useState } from 'react';
 import { archivesLeadText } from './data/text';
 import { ENTRIES } from './data/entries';
 import { Type } from './lib/hooks';
@@ -44,7 +44,14 @@ export function Archives({ initial = '' }: { initial?: string }) {
     </div></main>
   );
 }
-export function Detail({ entry }: { entry: Entry }) {
+type Info = { lead: string; facts: string[][]; sections: string[][] };
+let details: Promise<Record<string, Info>> | undefined;
+const loadDetails = () => (details ??= fetch('data/details.json').then(r => (r.ok ? r.json() : {})).catch(() => ({})));
+export function Detail({ entry: base }: { entry: Entry }) {
+  const [info, setInfo] = useState<Record<string, Info>>({});
+  useEffect(() => { loadDetails().then(setInfo); }, []);
+  const d = info[base.slug];
+  const entry = d ? { ...base, lead: d.lead, sections: d.sections, facts: [...base.facts.filter(([k]) => !d.facts.some(f => f[0] === k)), ...d.facts] } : base;
   return (
     <main className="page-shell"><div className="page-inner">
       <div className="page-eyebrow"><span>SYSTEM // ARCHIVE_FILE_{entry.num}</span><span className="line" /></div>

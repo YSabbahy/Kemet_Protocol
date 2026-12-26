@@ -20,7 +20,7 @@ export default function Hero() {
 <div className={"mask-wrap"} id={"maskWrap"}>
 <div className={"mask-beam"}></div>
 <div className={"mask-rings"}><i></i><i></i></div>
-<img src={"images/4dbaa5c7-da29-4729-a01c-21d410-o.webp"} className={"mask-img"} alt={""} />
+<img src={"images/4dbaa5c7-da29-4729-a01c-21d410-o.webp"} className={"mask-img"} fetchPriority="high" alt={""} />
 <div className={"scan-sweep"}></div>
 </div>
 <div className={"info-panel"}>

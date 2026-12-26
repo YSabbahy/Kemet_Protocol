@@ -81,7 +81,7 @@ def main():
         try:
             if not (big.exists() and small.exists()):
                 im = Image.open(io.BytesIO(get(img + "?width=1280"))).convert("RGB")
-                for path, size, quality in ((big, 960, 72), (small, 500, 68)):
+                for path, size, quality in ((big, 800, 52), (small, 360, 48)):
                     c = im.copy(); c.thumbnail((size, size)); c.save(path, quality=quality, method=6)
                 time.sleep(2)
             h = dhash(small)
