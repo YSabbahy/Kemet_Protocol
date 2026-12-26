@@ -21,9 +21,10 @@ const Card = memo(({ a }: { a: Entry }) => (
   </a>
 ));
 const REGIONS = [...new Set(ENTRIES.map(a => a.region))];
-export function Archives() {
+export function Archives({ initial = '' }: { initial?: string }) {
   const [query, setQuery] = useState('');
-  const [region, setRegion] = useState('');
+  const [region, setRegion] = useState(initial);
+  const [limit, setLimit] = useState(60);
   const q = useDeferredValue(query.trim().toLowerCase());
   const list = ENTRIES.filter(a => (!region || a.region === region) && `${a.title} ${a.cardDesc} ${a.cardDate}`.toLowerCase().includes(q));
   return (
@@ -38,7 +39,8 @@ export function Archives() {
           {REGIONS.map(r => <option key={r}>{r}</option>)}
         </select>
       </div>
-      <div className="archive-grid">{list.map(a => <Card key={a.slug} a={a} />)}</div>
+      <div className="archive-grid">{list.slice(0, limit).map(a => <Card key={a.slug} a={a} />)}</div>
+      {list.length > limit && <button type="button" className="page-cta" onClick={() => setLimit(limit + 60)}>Show more ({list.length - limit})</button>}
     </div></main>
   );
 }

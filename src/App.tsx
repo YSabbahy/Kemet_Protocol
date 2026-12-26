@@ -8,6 +8,7 @@ import Contact from './parts/Contact';
 import Footer from './parts/Footer';
 import { Archives, Detail } from './Archive';
 import Chat from './Chat';
+import Regions from './Regions';
 import Intro from './Intro';
 import { ENTRIES } from './data/entries';
 import { pageEffects } from './lib/effects';
@@ -29,7 +30,7 @@ export default function App() {
     return () => { removeEventListener('hashchange', onHash); stopTrail(); };
   }, []);
   useEffect(() => {
-    document.querySelectorAll<HTMLElement>('.nav-link[data-view]').forEach(l => l.classList.toggle('active', l.dataset.view === view.replace(/^archive-.*/, 'archives')));
+    document.querySelectorAll<HTMLElement>('.nav-link[data-view]').forEach(l => l.classList.toggle('active', l.dataset.view === view.replace(/^(archive|region)-.*/, 'archives')));
     document.querySelector('#navLinks')?.classList.remove('open');
     return pageEffects(view);
   }, [view]);
@@ -49,11 +50,12 @@ export default function App() {
       <audio ref={audio} src="Arabian_Nights.mp3" loop preload="none" />
       {!entered && music && <Intro music={music} onDone={done} />}
       <Nav />
-      {view === 'home' && <><Hero /><HomePreviews /></>}
+      {view === 'home' && <><Hero /><Regions /><HomePreviews /></>}
       {view === 'project' && <Project />}
       {view === 'capabilities' && <Capabilities />}
       {view === 'contact' && <Contact />}
       {view === 'archives' && <Archives />}
+      {view.startsWith('region-') && <Archives key={view} initial={decodeURIComponent(view.slice(7))} />}
       {entry && <Detail key={entry.slug} entry={entry} />}
       <Footer />
       <Chat />

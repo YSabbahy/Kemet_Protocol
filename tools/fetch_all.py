@@ -3,19 +3,21 @@ import io, json, time, html, re, pathlib, urllib.parse, urllib.request, urllib.e
 from PIL import Image
 root = pathlib.Path(__file__).resolve().parent.parent
 out = root / "public" / "images" / "all"
-UA = {"User-Agent": "KemetProtocol/1.0 (student project)"}
+UA = {"User-Agent": "KemetProtocol/1.0 (student project; yh1410@fayoum.edu.eg)"}
 # archaeological site, pyramid, temple, tomb, fortification, monument, palace
 ANCIENT = "wd:Q839954 wd:Q12516 wd:Q44539 wd:Q381885 wd:Q57821 wd:Q4989906 wd:Q16560"
 # mosque, church, synagogue, monastery: kept only if built before 1900
 RELIGIOUS = "wd:Q32815 wd:Q16970 wd:Q34627 wd:Q44613"
 
-def get(url, tries=5):
+def get(url, tries=7):
     for n in range(tries):
         try:
             return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90).read()
         except urllib.error.HTTPError as e:
             if e.code not in (429, 500, 502, 503) or n == tries - 1: raise
-            time.sleep(10 * (n + 1))
+            wait = e.headers.get("Retry-After", "")
+            wait = max(int(wait) if wait.isdigit() else 0, 30 * (n + 1))
+            print(f"  server busy, waiting {wait}s..."); time.sleep(wait)
 
 def query(types, extra=""):
     q = f"""SELECT ?i ?iLabel ?iDescription ?img ?coord WHERE {{
@@ -42,7 +44,7 @@ def region(coord):
 norm = lambda s: re.sub(r"[^a-z0-9\u0621-\u064a]", "", s.lower())
 
 def dhash(path):
-    px = list(Image.open(path).convert("L").resize((17, 16)).getdata())
+    px = Image.open(path).convert("L").resize((17, 16)).tobytes()
     return sum(1 << (y * 16 + x) for y in range(16) for x in range(16) if px[y * 17 + x] > px[y * 17 + x + 1])
 
 def is_copy(h, hashes):
@@ -79,9 +81,9 @@ def main():
         try:
             if not (big.exists() and small.exists()):
                 im = Image.open(io.BytesIO(get(img + "?width=1280"))).convert("RGB")
-                for path, size, quality in ((big, 1280, 72), (small, 500, 68)):
+                for path, size, quality in ((big, 960, 72), (small, 500, 68)):
                     c = im.copy(); c.thumbnail((size, size)); c.save(path, quality=quality, method=6)
-                time.sleep(1)
+                time.sleep(2)
             h = dhash(small)
             if is_copy(h, hashes):
                 big.unlink(); small.unlink(); continue
