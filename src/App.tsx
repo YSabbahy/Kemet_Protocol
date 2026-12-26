@@ -13,6 +13,7 @@ import Intro from './Intro';
 import { ENTRIES } from './data/entries';
 import { pageEffects } from './lib/effects';
 import { cursorTrail } from './lib/trail';
+import { keepMusic } from './lib/music';
 const KEY = 'kemetEntered';
 const current = () => location.hash.slice(1) || 'home';
 export default function App() {
@@ -27,7 +28,8 @@ export default function App() {
     const onHash = () => { setView(current()); scrollTo(0, 0); };
     addEventListener('hashchange', onHash);
     const stopTrail = cursorTrail(trail.current!);
-    return () => { removeEventListener('hashchange', onHash); stopTrail(); };
+    const stopMusic = keepMusic(audio.current!, () => sessionStorage.getItem(KEY) === '1');
+    return () => { removeEventListener('hashchange', onHash); stopTrail(); stopMusic(); };
   }, []);
   useEffect(() => {
     document.querySelectorAll<HTMLElement>('.nav-link[data-view]').forEach(l => l.classList.toggle('active', l.dataset.view === view.replace(/^(archive|region)-.*/, 'archives')));
