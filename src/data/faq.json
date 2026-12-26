@@ -1,0 +1,107 @@
+[
+ {
+  "cat": "p",
+  "qEn": "What is Kemet 2099?",
+  "aEn": "A fictional futuristic interface built over real Egyptian history.",
+  "qAr": "إيه هو Kemet 2099؟",
+  "aAr": "واجهة مستقبلية خيالية مبنية فوق تاريخ مصري حقيقي."
+ },
+ {
+  "cat": "p",
+  "qEn": "What does Kemet mean?",
+  "aEn": "The ancient Egyptians' name for their land: the Black Land, after its fertile soil.",
+  "qAr": "يعني إيه كيميت؟",
+  "aAr": "الاسم اللي المصريين القدماء سموا بيه بلدهم، ومعناه الأرض السوداء نسبة للطمي."
+ },
+ {
+  "cat": "p",
+  "qEn": "How do I use the site?",
+  "aEn": "Pick a section on the home page or search in Data Archives, then open any site.",
+  "qAr": "أستخدم الموقع إزاي؟",
+  "aAr": "اختار قسم من أول صفحة أو دور في Data Archives، وافتح أي موقع."
+ },
+ {
+  "cat": "p",
+  "qEn": "How can I contact you?",
+  "aEn": "Open the CONTACT page from the top menu.",
+  "qAr": "أتواصل معاكم إزاي؟",
+  "aAr": "افتح صفحة CONTACT من القايمة اللي فوق."
+ },
+ {
+  "cat": "h",
+  "qEn": "When was Egypt unified?",
+  "aEn": "Around 3100 BCE, traditionally under King Narmer.",
+  "qAr": "مصر اتوحدت إمتى؟",
+  "aAr": "حوالي 3100 ق.م، وبينسب التوحيد للملك نارمر."
+ },
+ {
+  "cat": "h",
+  "qEn": "What are the main eras?",
+  "aEn": "Old, Middle and New Kingdoms, then the Late, Ptolemaic and Roman periods.",
+  "qAr": "إيه أهم العصور؟",
+  "aAr": "الدولة القديمة والوسطى والحديثة، وبعدها العصر المتأخر والبطلمي والروماني."
+ },
+ {
+  "cat": "h",
+  "qEn": "Who was Ramesses II?",
+  "aEn": "A New Kingdom pharaoh who ruled about 66 years and built Abu Simbel.",
+  "qAr": "مين رمسيس التاني؟",
+  "aAr": "فرعون من الدولة الحديثة حكم حوالي 66 سنة وبنى أبو سمبل."
+ },
+ {
+  "cat": "h",
+  "qEn": "Who was Cleopatra VII?",
+  "aEn": "The last active ruler of Ptolemaic Egypt; she died in 30 BCE.",
+  "qAr": "مين كليوباترا السابعة؟",
+  "aAr": "آخر حكام مصر البطلمية الفعليين، وماتت سنة 30 ق.م."
+ },
+ {
+  "cat": "h",
+  "qEn": "Who was Akhenaten?",
+  "aEn": "A pharaoh who promoted the worship of the Aten and built Amarna.",
+  "qAr": "مين أخناتون؟",
+  "aAr": "فرعون دعا لعبادة آتون وبنى عاصمته في العمارنة."
+ },
+ {
+  "cat": "w",
+  "qEn": "What are hieroglyphs?",
+  "aEn": "Ancient Egypt's picture-based writing, mixing sound and meaning signs.",
+  "qAr": "يعني إيه هيروغليفي؟",
+  "aAr": "الكتابة المصرية القديمة بالصور، وفيها علامات للصوت وعلامات للمعنى."
+ },
+ {
+  "cat": "w",
+  "qEn": "Who deciphered them?",
+  "aEn": "Jean-François Champollion announced the breakthrough in 1822.",
+  "qAr": "مين فك رموزها؟",
+  "aAr": "الفرنسي شامبليون، وأعلن النتيجة سنة 1822."
+ },
+ {
+  "cat": "w",
+  "qEn": "What is papyrus?",
+  "aEn": "A writing sheet made from the stem of the papyrus plant.",
+  "qAr": "يعني إيه بردي؟",
+  "aAr": "ورق للكتابة كان بيتعمل من سيقان نبات البردي."
+ },
+ {
+  "cat": "v",
+  "qEn": "Where can I see the treasures of Tutankhamun?",
+  "aEn": "At the Grand Egyptian Museum in Giza.",
+  "qAr": "أشوف كنوز توت عنخ آمون فين؟",
+  "aAr": "في المتحف المصري الكبير بالجيزة."
+ },
+ {
+  "cat": "v",
+  "qEn": "When is the best time to visit?",
+  "aEn": "October to April is cooler, especially for Luxor and Aswan.",
+  "qAr": "أحسن وقت للزيارة إمتى؟",
+  "aAr": "من أكتوبر لأبريل الجو ألطف، خصوصاً في الأقصر وأسوان."
+ },
+ {
+  "cat": "v",
+  "qEn": "Where do I check tickets and hours?",
+  "aEn": "On the Ministry of Tourism and Antiquities channels, as they change.",
+  "qAr": "أعرف التذاكر والمواعيد منين؟",
+  "aAr": "من قنوات وزارة السياحة والآثار لأنها بتتغير."
+ }
+]
