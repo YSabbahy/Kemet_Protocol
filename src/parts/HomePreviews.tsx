@@ -1,3 +1,4 @@
+import { ENTRIES } from '../data/entries';
 export default function HomePreviews() {
   return (<><section id={"homePreviews"} className={"home-previews"}>
 <div className={"home-previews-inner"}>
@@ -22,7 +23,7 @@ export default function HomePreviews() {
 <a href={"#archives"} className={"archive-block"} data-view={"archives"}>
 <span className={"archive-block-glyph"} aria-hidden={"true"}>{"𓋹"}</span>
 <span className={"archive-block-tag"}>{"[ 02 ] DATA ARCHIVES"}</span>
-<h3 className={"archive-block-title"}>{"52 DECODED FILES"}</h3>
+<h3 className={"archive-block-title"}>{`${ENTRIES.length} DECODED FILES`}</h3>
 <ul className={"archive-block-list"}>
 <li>{"The Great Sphinx"}</li>
 <li>{"Tutankhamun’s Mask"}</li>
