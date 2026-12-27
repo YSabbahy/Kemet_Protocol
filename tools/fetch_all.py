@@ -68,7 +68,7 @@ def main():
     base = (root / "src/data/sites.json").read_text(encoding="utf-8")
     seen = {norm(s["title"]) for s in json.loads(base)}
     seen |= {norm(x) for x in ("Great Sphinx of Giza", "Karnak", "Abu Simbel", "Giza pyramid complex", "Rosetta Stone")}
-    sites, credits, done = [], {}, set()
+    sites, credits, done = [], {}, {"Q2422298", "Q12218198", "Q135332", "Q459608", "Q2671839", "Q1698602", "Q11818430", "Q3114835"}  # duplicates of curated sites
     hashes = unique_base()
     print("found rows:", len(rows))
     for r in rows:
@@ -100,6 +100,13 @@ def main():
     print("DONE:", len(sites), "new sites")
 
 def save(sites, credits):
+    f = root / "src/data/sitesAll.json"
+    prev = {s["slug"]: s for s in json.loads(f.read_text(encoding="utf-8"))} if f.exists() else {}
+    have = {s["slug"] for s in sites}
+    sites = [prev.get(s["slug"], s) for s in sites] + [s for k, s in prev.items() if k not in have]  # keep manual edits
+    removed = set(json.loads((root / "tools/removed.json").read_text(encoding="utf-8")))
+    sites = [s for s in sites if s["slug"] not in removed]
+    credits = {k: v for k, v in credits.items() if k not in removed}
     (root / "src/data/sitesAll.json").write_text(json.dumps(sites), encoding="utf-8")
     (out / "credits.json").write_text(json.dumps(credits, indent=1), encoding="utf-8")
 

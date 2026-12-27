@@ -3,7 +3,8 @@ import { BASE } from './archive';
 import sites from './sites.json';
 import sitesAll from './sitesAll.json';
 const REGION: Record<string, string> = { sphinx: 'Cairo & Giza', mask: 'Cairo & Giza', pyramids: 'Cairo & Giza', rosetta: 'Alexandria & Coast', karnak: 'Luxor', 'abu-simbel': 'Aswan' };
-const decode = (s: string) => new DOMParser().parseFromString(s, 'text/html').documentElement.textContent ?? s;
+const box = document.createElement('textarea');
+const decode = (s: string) => (s.includes('&') ? ((box.innerHTML = s), box.value) : s);
 export const ENTRIES: Entry[] = BASE.map(a => ({ ...a, region: REGION[a.slug], thumb: a.img }));
 for (const s of [...(sites as Site[]), ...(sitesAll as Site[])]) {
   const path = `images/${s.dir ?? 'sites'}/${s.slug}`;
